@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Merci !</h1>
+<p>Commande n° {{ order.id }} confirmée, pour {{ order.total_cents | euros }}.</p>
+<p><a href="/">Continuer mes achats</a></p>
+{% endblock %}
