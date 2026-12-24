@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Votre panier</h1>
+{% if lines %}
+<ul>
+  {% for l in lines %}<li>{{ l.quantity }} × {{ l.name }} : {{ (l.price_cents * l.quantity) | euros }}</li>{% endfor %}
+</ul>
+<p>Total : <b>{{ total | euros }}</b></p>
+<form method="post" action="/checkout"><button>Commander</button></form>
+{% else %}
+<p>Votre panier est vide.</p>
+{% endif %}
+{% endblock %}

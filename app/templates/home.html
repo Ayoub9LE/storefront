@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Nos produits</h1>
+<div class="grid">
+  {% for p in products %}
+  <article>
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.price_cents | euros }}</p>
+    <form method="post" action="/cart/add/{{ p.id }}"><button>Ajouter au panier</button></form>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}
